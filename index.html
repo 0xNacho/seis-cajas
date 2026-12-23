@@ -118,7 +118,8 @@ const render = () => {
       <p>Tu regalo está al final, pero vas a tener que ganártelo.</p>
       <ul><li><b>Cada caja tiene una pista</b> para su nivel: la caja 1 es para el nivel 1, la caja 2 para el nivel 2, y así hasta el final.</li>
       <li><b>Ve de uno en uno.</b> Abre la siguiente caja solo cuando la web te lo diga. Si te saltas el orden, no funcionará.</li>
-      <li><b>Cada nivel superado</b> te da un trozo de la contraseña final.</li></ul>
+      <li><b>Cada nivel superado</b> te da un trozo de la contraseña final.</li>
+      <li><b>Necesitas tener Telegram.</b> Sin la aplicación no podrás completar la última prueba. Si no la tienes, instálala antes de empezar.</li></ul>
       <div class="who"><p>Quizás este contacto te sirva al final…</p><a href="${BOT}" target="_blank" rel="noopener">@Carlaamigobot</a></div>
       <button class="go" id="begin">Empezar</button></div>`;
     $('#begin').onclick = () => { st.go = true; save(); render(); };
