@@ -70,6 +70,10 @@ h1:focus{outline:0}
 .who a{display:inline-block;padding:10px;color:var(--gold);font-weight:700;font-size:1.15rem}
 a.go{display:grid;place-items:center;text-decoration:none}
 a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.start label{display:block;font-weight:600;margin-bottom:6px}
+.start input{font:600 1.3rem system-ui,sans-serif;width:100%;padding:12px;border:2px solid var(--mute);border-radius:10px;color:#222;background:#fff}
+.start input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.start .msg{font-size:1rem;margin:4px 0}
 .start svg{display:block;width:170px;margin:0 auto 18px}
 .start p{font-size:1.12rem;margin:12px 0 18px}
 .start ul{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px 18px 16px 36px;margin-bottom:24px}
@@ -120,9 +124,15 @@ const render = () => {
       <li><b>Ve de uno en uno.</b> Abre la siguiente caja solo cuando la web te lo diga. Si te saltas el orden, no funcionará.</li>
       <li><b>Cada nivel superado</b> te da un trozo de la contraseña final.</li>
       <li><b>Necesitas tener Telegram.</b> Sin la aplicación no podrás completar la última prueba. Si no la tienes, instálala antes de empezar.</li></ul>
-      <div class="who"><p>Quizás este contacto te sirva al final… Prueba a hablarle antes de empezar, a ver qué te dice.</p><a href="${BOT}" target="_blank" rel="noopener">@Carlaamigobot</a></div>
-      <button class="go" id="begin">Empezar</button></div>`;
-    $('#begin').onclick = () => { st.go = true; save(); render(); };
+      <div class="who"><p>Quizás este contacto te sirva al final… Háblale, a ver qué te dice. Necesitas que te dé la palabra para empezar.</p><a href="${BOT}" target="_blank" rel="noopener">@Carlaamigobot</a></div>
+      <form id="sf"><label for="word">Palabra para empezar</label><input id="word" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="30">
+      <p class="msg" id="msg" role="status"></p><button class="go" id="begin">Empezar</button></form></div>`;
+    $('#sf').onsubmit = e => {
+      e.preventDefault();
+      const w = $('#word').value.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '');
+      if (fnv('inicio#' + w) === 300963660) { st.go = true; save(); return render(); }
+      $('#msg').textContent = w ? 'Esa no es. Habla con el contacto y te la dirá.' : 'Primero habla con el contacto: él tiene la palabra.';
+    };
   } else if (d.end || !st.ready) {
     app.innerHTML = `<div class="open">${BOX}<h1 tabindex="-1">Abre la caja ${n + 1}</h1><div class="prize">Trozo ${n} de la contraseña final<b>${d.premio}</b></div>${d.end ? `<div class="full">La contraseña completa<b>${got.join('')}</b></div>` : ''}<p>${d.end || d.won}</p>${d.end ? `<a class="go" href="${BOT}" target="_blank" rel="noopener">Hablar con el contacto</a>` + '<button class="help" id="again">Volver a empezar</button>' : '<button class="go" id="go">Ya tengo la pista</button>'}</div>`;
     if (d.end) $('#again').onclick = () => { if (confirm('¿Borrar el progreso y empezar de cero?')) { st = {a: [], ready: true}; save(); render(); } };
