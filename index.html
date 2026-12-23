@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14211d">
+<title>Seis cajas</title>
+<style>
+:root{--bg:#14211d;--wall:#1f332c;--wood:#6b3f24;--paper:#f6ecd2;--ink:#2a2018;--gold:#e8b04a;--red:#c8382f;--text:#f3ead6;--mute:#b3c0b5}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(18px,env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:440px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.1}
+h1{font-size:2.1rem}
+h1:focus{outline:0}
+.boxes{display:flex;gap:7px;align-items:flex-end;margin-bottom:22px}
+.boxes i{flex:1;height:26px;border-radius:4px;background:var(--wall);position:relative}
+.boxes i::before{content:"";position:absolute;left:-2px;right:-2px;top:0;height:8px;background:#2f4a41;border-radius:3px}
+.boxes i.on{background:var(--gold)}
+.boxes i.on::before{background:#f7cf7d;transform:translateY(-7px) rotate(-9deg);transform-origin:left}
+.intro{color:var(--mute);margin:10px 0 20px}
+.show{display:grid;place-items:center;margin-bottom:6px}
+.plate{display:flex;background:#fff;color:#111;border-radius:8px;border:3px solid #111;overflow:hidden;font:700 2.6rem/74px ui-monospace,Menlo,Consolas,monospace}
+.plate::before{content:"E";background:#1546a0;color:#fff;font:700 1.1rem/1 sans-serif;padding:46px 9px 0}
+.cells{display:flex}
+.cells span{width:42px;text-align:center;border-bottom:4px solid #bbb;margin:6px 3px;line-height:60px;height:64px}
+.polaroid{background:#fff;color:#222;padding:12px 12px 14px;transform:rotate(-2deg);width:270px}
+.polaroid svg{display:block;width:100%;background:#a9cfe4}
+.polaroid .cells{justify-content:center;margin-top:8px;font:700 1.3rem ui-monospace,Menlo,Consolas,monospace}
+.polaroid .cells span{width:21px;margin:0 2px;height:34px;line-height:32px;border-width:2px}
+.polaroid .cells span:nth-child(4),.polaroid .cells span:nth-child(6){margin-right:14px}
+.group{background:#e7ddd0;color:#1b2a24;border-radius:14px;overflow:hidden;width:270px;text-align:center}
+.group p{background:#0f6b57;color:#fff;padding:10px;font-weight:600}
+.group .cells{justify-content:center;font:700 3rem/1 ui-monospace,Menlo,Consolas,monospace;padding:12px}
+.group .cells span{border-color:#0f6b57}
+.post{background:#fff;color:#222;border-radius:10px;overflow:hidden;width:280px}
+.post p{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600}
+.post i{width:28px;height:28px;border-radius:50%;background:var(--red)}
+.post svg{display:block}
+.post label{display:block;padding:12px 14px 4px;font-weight:600}
+.post input{font:600 1.3rem system-ui,sans-serif;width:calc(100% - 28px);margin:0 14px 16px;padding:10px 12px;border:2px solid #8a8378;border-radius:8px;color:#222;background:#fff}
+.post input:focus{outline:3px solid var(--gold);border-color:#222}
+.msg{min-height:3.4em;display:grid;place-items:center;text-align:center;color:#ffd9a0}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button{min-height:54px;background:#3f5a50;border-radius:10px;font-size:1.3rem;font-weight:600;line-height:1.15}
+.keys button:active{background:#54756a}
+.keys small{display:block;font-size:.78rem;font-weight:500;letter-spacing:.08em}
+.keys .t{font-size:1.02rem}
+.keys .ok,.go{background:var(--gold)!important;color:#22180a}
+.nokia{background:#2b4a7a;border-radius:34px 34px 44px 44px;padding:22px 20px 26px;max-width:320px;margin:auto}
+.nokia .scr{background:#a9bd5c;color:#1d2608;border-radius:8px;padding:10px 12px;height:104px;font:700 1.9rem/1.3 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;margin-bottom:14px;border:5px solid #16294a}
+.nokia .keys button{background:#dfe5ec;color:#16294a;border-radius:22px}
+[hidden]{display:none!important}
+.prize{background:var(--paper);color:var(--ink);border-radius:4px;padding:14px;margin:20px auto 0;transform:rotate(-1deg)}
+.prize b{display:block;font:700 3rem/1.15 ui-monospace,Menlo,Consolas,monospace}
+.full{border:3px solid var(--gold);border-radius:12px;padding:16px 8px;margin-top:22px}
+.full b{display:block;color:var(--gold);font:700 clamp(1.5rem,8.4vw,2.2rem)/1.3 ui-monospace,Menlo,Consolas,monospace;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.got{display:flex;gap:7px;align-items:center;margin:-8px 0 20px}
+.got span{flex:1;text-align:center;border:2px dashed #4b6a5f;border-radius:6px;min-height:36px;font:700 1.1rem/32px ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
+.got .y{background:var(--paper);color:var(--ink);border:2px solid var(--paper)}
+.help{display:block;margin:20px auto 0;padding:12px 16px;text-decoration:underline;text-underline-offset:4px;color:var(--mute)}
+.open{text-align:center;padding-top:8px}
+.open svg{width:210px;max-width:70%}
+.open p{font-size:1.12rem;margin:14px 0 24px}
+.go{min-height:54px;width:100%;border-radius:12px;font-weight:700}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<main><div class="boxes" id="boxes" role="img"></div><div class="got" id="got" role="img"></div><div id="app"></div></main>
+<script>
+(() => {
+// Cada nivel está cifrado con las respuestas de los anteriores: sin ellas no se puede abrir.
+const L = ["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"];
+const KEY = 'seis-cajas-95140d24';
+const $ = (q, r = document) => r.querySelector(q);
+const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+const unlock = (n, ans) => {
+  const k = ans.join('/'), b = Uint8Array.from(atob(L[n]), (c, i) => c.charCodeAt(0) ^ (fnv(k + '#' + i + '#' + k) >>> 13 & 255));
+  try { const t = new TextDecoder('utf-8', {fatal: true}).decode(b); return t.startsWith('ABRE') ? JSON.parse(t.slice(4)) : null; } catch { return null; }
+};
+let st = {a: [], ready: true};
+try { st = JSON.parse(localStorage.getItem(KEY)) || st; } catch {}
+if (!Array.isArray(st.a) || !unlock(st.a.length, st.a)) st = {a: [], ready: true};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+
+const BOX = '<svg viewBox="0 0 200 170" aria-hidden="true"><path d="M30 80h140v78H30z" fill="#a66a3a"/><path d="M88 80h24v78H88z" fill="#c8382f"/><path d="M22 66l150-42 7 23L29 89z" fill="#c4834c"/><path d="M85 48l23-6 7 23-23 6z" fill="#e2574d"/><g stroke="#e8b04a" stroke-width="6" stroke-linecap="round"><path d="M60 40L50 18M100 26V4M20 50L6 38"/></g></svg>';
+const FACE = '<svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 0h240v150H0z" fill="#e9b872"/><circle cx="196" cy="34" r="16" fill="#fbe3a6"/><path d="M62 150c0-36 24-48 58-48s58 12 58 48z" fill="#2b4a5a"/><circle cx="120" cy="64" r="33" fill="#2b4a5a"/><text x="120" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#fbe3a6">?</text></svg>';
+const RACKETS = '<svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 96L48 34l34 40 46-58 50 62 26-28 36 46v54H0z" fill="#6f94ad"/><path d="M48 34l-16 21 12-4 8 8 12-6zM128 16l-20 25 13-4 9 9 9-8 11 5z" fill="#fff"/><path d="M0 104q60-22 120-4t120-6v56H0z" fill="#f4f9fc"/><g transform="translate(92 88) rotate(-14)"><path d="M0-46C20-46 22-22 19 0 16 22 7 34 0 50-7 34-16 22-19 0-22-22-20-46 0-46z" fill="#f3d9a4" stroke="#8a4b22" stroke-width="6"/><path d="M-17-20L17 6M17-20L-17 6M-12 22L14-4M12 22L-14-4M-10-36L16-14M10-36L-16-14" stroke="#8a4b22" stroke-width="2"/><path d="M-18-8h36M-15 12h30" stroke="#8a4b22" stroke-width="4"/><rect x="-7" y="-12" width="14" height="26" rx="5" fill="#c8382f"/></g><g transform="translate(148 88) rotate(14)"><path d="M0-46C20-46 22-22 19 0 16 22 7 34 0 50-7 34-16 22-19 0-22-22-20-46 0-46z" fill="#f3d9a4" stroke="#8a4b22" stroke-width="6"/><path d="M-17-20L17 6M17-20L-17 6M-12 22L14-4M12 22L-14-4M-10-36L16-14M10-36L-16-14" stroke="#8a4b22" stroke-width="2"/><path d="M-18-8h36M-15 12h30" stroke="#8a4b22" stroke-width="4"/><rect x="-7" y="-12" width="14" height="26" rx="5" fill="#c8382f"/></g><g fill="#fff"><circle cx="22" cy="22" r="3"/><circle cx="86" cy="16" r="3"/><circle cx="196" cy="26" r="3"/><circle cx="222" cy="58" r="3"/><circle cx="14" cy="62" r="3"/></g></svg>';
+let input = null;
+
+const render = () => {
+  input = null;
+  const n = st.a.length, d = unlock(n, st.a), app = $('#app');
+  $('#boxes').innerHTML = [0,1,2,3,4,5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+  $('#boxes').setAttribute('aria-label', `Cajas abiertas: ${n + 1} de 6`);
+  const got = st.a.map((_, i) => unlock(i + 1, st.a.slice(0, i + 1)).premio);
+  $('#got').innerHTML = [0,1,2,3,4].map(i => `<span class="${got[i] ? 'y' : ''}">${got[i] || ''}</span>`).join('');
+  $('#got').setAttribute('aria-label', 'Trozos de la contraseña: ' + (got.join(', ') || 'ninguno'));
+  if (d.end || !st.ready) {
+    app.innerHTML = `<div class="open">${BOX}<h1 tabindex="-1">Abre la caja ${n + 1}</h1><div class="prize">Trozo ${n} de la contraseña final<b>${d.premio}</b></div>${d.end ? `<div class="full">La contraseña completa<b>${got.join('')}</b></div>` : ''}<p>${d.end || d.won}</p>${d.end ? '<button class="help" id="again">Volver a empezar</button>' : '<button class="go" id="go">Ya tengo la pista</button>'}</div>`;
+    if (d.end) $('#again').onclick = () => { if (confirm('¿Borrar el progreso y empezar de cero?')) { st = {a: [], ready: true}; save(); render(); } };
+    else $('#go').onclick = () => { st.ready = true; save(); render(); };
+  } else level(n, d, app);
+  scrollTo(0, 0); $('h1').focus({preventScroll: true});
+};
+
+const level = (n, d, app) => {
+  let code = '', fails = 0;
+  const cells = `<div class="cells" id="cells" role="img">${'<span></span>'.repeat(d.len || 0)}</div>`;
+  const show = {
+    plate: `<div class="show"><div class="plate">${cells}</div></div>`,
+    photo: `<div class="show"><div class="polaroid">${RACKETS}${cells}</div></div>`,
+    group: `<div class="show"><div class="group"><p>Info. del grupo</p>${cells}</div></div>`,
+    name: `<div class="show"><form class="post" id="form"><p><i></i>Primera foto</p>${FACE}<label for="name">¿Quién es?</label><input id="name" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="30"></form></div>`,
+    nokia: ''
+  }[d.type];
+  const nk = d.type === 'nokia', nm = d.type === 'name';
+  app.innerHTML = `<h1 tabindex="-1">${d.title}</h1><p class="intro">${d.intro}</p>` + (nk
+    ? `<div class="nokia"><div class="scr" id="scr" role="status"></div><div class="keys" id="keys"></div></div><p class="msg" id="msg" role="status"></p>`
+    : `<div id="sh">${show}</div><p class="msg" id="msg" role="status"></p><div class="keys" id="keys"></div>`);
+  const say = t => { $('#msg').textContent = t; };
+  const draw = () => {
+    if (nk) { $('#scr').textContent = code + '_'; return; }
+    if (nm) return;
+    [...$('#cells').children].forEach((e, i) => e.textContent = code[i] || '');
+    $('#cells').setAttribute('aria-label', code ? 'Has escrito ' + code.split('').join(' ') : 'Vacío');
+  };
+  const check = () => {
+    if (!code || (!d.free && code.length < d.len)) return say('Te falta algo por escribir.');
+    if (unlock(n + 1, [...st.a, code])) { st = {a: [...st.a, code], ready: false}; save(); return render(); }
+    say(d.near && d.near[code] || d.fail[fails++ % d.fail.length]);
+    if (!nk) code = '';
+    draw();
+    const s = nk ? $('.nokia') : $('#sh'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
+  };
+  const T9 = {2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ'};
+  const press = k => {
+    if (k === 'ok') return check();
+    if (k === 'del') code = code.slice(0, -1);
+    else if (code.length < (nk ? 20 : d.len)) code += k;
+    draw();
+  };
+  if (!nm) [1,2,3,4,5,6,7,8,9,'del',0,'ok'].forEach(k => {
+    const b = document.createElement('button');
+    b.innerHTML = k === 'del' ? 'Borrar' : k === 'ok' ? (nk ? 'Enviar' : 'Probar') : k + (nk ? `<small>${T9[k] || '&nbsp;'}</small>` : '');
+    if (typeof k === 'string') b.className = 't ' + k;
+    b.onclick = () => press(k);
+    $('#keys').append(b);
+  });
+  input = nm ? null : press;
+  if (nm) {
+    $('#keys').className = '';
+    $('#keys').innerHTML = '<button class="go" form="form">Probar</button>';
+    $('#form').onsubmit = e => { e.preventDefault(); code = $('#name').value.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, ''); check(); };
+  }
+  draw();
+};
+addEventListener('keydown', e => {
+  if (!input || e.ctrlKey || e.metaKey) return;
+  if (/^\d$/.test(e.key)) input(+e.key);
+  else if (e.key === 'Backspace') input('del');
+  else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') input('ok');
+});
+render();
+})();
+</script>
+</body>
+</html>
