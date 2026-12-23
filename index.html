@@ -65,6 +65,10 @@ h1:focus{outline:0}
 .open{text-align:center;padding-top:8px}
 .open svg{width:210px;max-width:70%}
 .open p{font-size:1.12rem;margin:14px 0 24px}
+.start svg{display:block;width:170px;margin:0 auto 18px}
+.start p{font-size:1.12rem;margin:12px 0 18px}
+.start ul{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px 18px 16px 36px;margin-bottom:24px}
+.start li+li{margin-top:10px}
 .go{min-height:54px;width:100%;border-radius:12px;font-weight:700}
 .shake{animation:sh .4s}
 @keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
@@ -102,7 +106,16 @@ const render = () => {
   const got = st.a.map((_, i) => unlock(i + 1, st.a.slice(0, i + 1)).premio);
   $('#got').innerHTML = [0,1,2,3,4].map(i => `<span class="${got[i] ? 'y' : ''}">${got[i] || ''}</span>`).join('');
   $('#got').setAttribute('aria-label', 'Trozos de la contraseña: ' + (got.join(', ') || 'ninguno'));
-  if (d.end || !st.ready) {
+  $('#got').hidden = !n && !st.go;
+  if (!n && !st.go) {
+    app.innerHTML = `<div class="start">${BOX}<h1 tabindex="-1">Seis cajas, cinco niveles y un regalo</h1>
+      <p>Tu regalo está al final, pero vas a tener que ganártelo.</p>
+      <ul><li><b>Cada caja tiene una pista</b> para su nivel: la caja 1 es para el nivel 1, la caja 2 para el nivel 2, y así hasta el final.</li>
+      <li><b>Ve de uno en uno.</b> Abre la siguiente caja solo cuando la web te lo diga. Si te saltas el orden, no funcionará.</li>
+      <li><b>Cada nivel superado</b> te da un trozo de la contraseña final.</li></ul>
+      <button class="go" id="begin">Empezar</button></div>`;
+    $('#begin').onclick = () => { st.go = true; save(); render(); };
+  } else if (d.end || !st.ready) {
     app.innerHTML = `<div class="open">${BOX}<h1 tabindex="-1">Abre la caja ${n + 1}</h1><div class="prize">Trozo ${n} de la contraseña final<b>${d.premio}</b></div>${d.end ? `<div class="full">La contraseña completa<b>${got.join('')}</b></div>` : ''}<p>${d.end || d.won}</p>${d.end ? '<button class="help" id="again">Volver a empezar</button>' : '<button class="go" id="go">Ya tengo la pista</button>'}</div>`;
     if (d.end) $('#again').onclick = () => { if (confirm('¿Borrar el progreso y empezar de cero?')) { st = {a: [], ready: true}; save(); render(); } };
     else $('#go').onclick = () => { st.ready = true; save(); render(); };
