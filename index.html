@@ -124,14 +124,14 @@ const render = () => {
       <li><b>Ve de uno en uno.</b> Abre la siguiente caja solo cuando la web te lo diga. Si te saltas el orden, no funcionará.</li>
       <li><b>Cada nivel superado</b> te da un trozo de la contraseña final.</li>
       <li><b>Necesitas tener Telegram.</b> Sin la aplicación no podrás completar la última prueba. Si no la tienes, instálala antes de empezar.</li></ul>
-      <div class="who"><p>Quizás este contacto te sirva al final… Háblale, a ver qué te dice. Necesitas que te dé la palabra para empezar.</p><a href="${BOT}" target="_blank" rel="noopener">@Carlaamigobot</a></div>
+      <div class="who"><p>Quizás este contacto te sirva al final… Háblale, a ver qué te dice. Tendrás que sacarle la palabra para empezar.</p><a href="${BOT}" target="_blank" rel="noopener">@Carlaamigobot</a></div>
       <form id="sf"><label for="word">Palabra para empezar</label><input id="word" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="30">
       <p class="msg" id="msg" role="status"></p><button class="go" id="begin">Empezar</button></form></div>`;
     $('#sf').onsubmit = e => {
       e.preventDefault();
       const w = $('#word').value.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '');
       if (fnv('inicio#' + w) === 300963660) { st.go = true; save(); return render(); }
-      $('#msg').textContent = w ? 'Esa no es. Habla con el contacto y te la dirá.' : 'Primero habla con el contacto: él tiene la palabra.';
+      $('#msg').textContent = w ? 'Esa no es. Habla con el contacto y sácasela.' : 'Primero habla con el contacto: él tiene la palabra.';
     };
   } else if (d.end || !st.ready) {
     app.innerHTML = `<div class="open">${BOX}<h1 tabindex="-1">Abre la caja ${n + 1}</h1><div class="prize">Trozo ${n} de la contraseña final<b>${d.premio}</b></div>${d.end ? `<div class="full">La contraseña completa<b>${got.join('')}</b></div>` : ''}<p>${d.end || d.won}</p>${d.end ? `<a class="go" href="${BOT}" target="_blank" rel="noopener">Hablar con el contacto</a>` + '<button class="help" id="again">Volver a empezar</button>' : '<button class="go" id="go">Ya tengo la pista</button>'}</div>`;
